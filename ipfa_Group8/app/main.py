@@ -1,9 +1,12 @@
 from fastapi import FastAPI
-from fastapi.responses import Response
+from fastapi.responses import FileResponse, Response
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 
 from app.core.config import settings
 from app.models.database import Base, engine
 from app.api.routes import router
+from app.api.dashboard_routes import router as dashboard_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -13,27 +16,19 @@ app = FastAPI(
     description="Unified General-Purpose AI & Personal Financial Intelligence Platform (IPFA-SRS-001 v1.2)",
 )
 
+STATIC_DIR = Path(__file__).parent / "static"
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.include_router(router, prefix="/api/v1")
+app.include_router(dashboard_router, prefix="/api/v1")
 
 
-@app.get("/", tags=["system"])
+@app.get("/", include_in_schema=False)
 def home():
-    """Provide a friendly entry point instead of returning a 404 at the site root."""
-    return {
-        "name": settings.app_name,
-        "version": settings.srs_version,
-        "status": "ok",
-        "message": "Welcome to the Intelligent Personal Finance Advisor API.",
-        "docs": "/docs",
-        "redoc": "/redoc",
-        "health": "/health",
-        "api_prefix": "/api/v1",
-    }
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 @app.get("/favicon.ico", include_in_schema=False)
 def favicon():
-    """Browsers request a favicon automatically; return an empty response when absent."""
     return Response(status_code=204)
 
 

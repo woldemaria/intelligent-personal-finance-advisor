@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b25">
+  <meta name="description" content="IPFA personal finance dashboard">
+  <title>IPFA — Personal Finance</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <main id="main">
+    <section id="auth-view" class="auth-shell" aria-labelledby="auth-title">
+      <div class="auth-intro">
+        <div class="brand-mark" aria-hidden="true">I</div>
+        <p class="eyebrow">IPFA · ETB</p>
+        <h1 id="auth-title">Your money, with a clearer plan.</h1>
+        <p>Understand your spending, shape a budget, and make progress toward your goals — in English or አማርኛ.</p>
+        <div class="auth-note">Your financial data is private to your account. Payments always require a separate review and confirmation.</div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button id="login-tab" class="tab active" role="tab" aria-selected="true" type="button">Sign in</button>
+          <button id="register-tab" class="tab" role="tab" aria-selected="false" type="button">Create account</button>
+        </div>
+        <form id="auth-form">
+          <h2 id="auth-form-title">Welcome back</h2>
+          <label for="auth-email">Email</label>
+          <input id="auth-email" name="email" type="email" autocomplete="email" required maxlength="255">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+          <div id="language-row" hidden>
+            <label for="auth-language">Preferred language</label>
+            <select id="auth-language"><option value="am">አማርኛ</option><option value="en">English</option></select>
+          </div>
+          <button id="auth-submit" class="button primary full" type="submit">Sign in</button>
+          <p id="auth-help" class="muted small">New here? Create an account to get started.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="app-view" hidden>
+      <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#dashboard" aria-label="IPFA home"><span class="brand-mark small-mark">I</span><span>IPFA<small>PERSONAL FINANCE</small></span></a>
+        <nav class="nav-list" aria-label="Sections">
+          <button data-page="dashboard" class="nav-item active">◫ <span data-i18n="dashboard">Overview</span></button>
+          <button data-page="transactions" class="nav-item">↕ <span data-i18n="transactions">Transactions</span></button>
+          <button data-page="budgets" class="nav-item">▤ <span data-i18n="budgets">Budgets</span></button>
+          <button data-page="goals" class="nav-item">◎ <span data-i18n="goals">Savings goals</span></button>
+          <button data-page="debts" class="nav-item">◉ <span data-i18n="debts">Debts</span></button>
+          <button data-page="assistant" class="nav-item">✳ <span data-i18n="assistant">AI assistant</span></button>
+          <button data-page="payments" class="nav-item">⇢ <span data-i18n="payments">Payments</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <label class="small muted" for="ui-language">Language</label>
+          <select id="ui-language" aria-label="Choose interface language"><option value="en">English</option><option value="am">አማርኛ</option></select>
+          <button id="logout" class="nav-item logout">↪ <span data-i18n="signout">Sign out</span></button>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <button id="menu-toggle" class="icon-button menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <div><p id="today-label" class="eyebrow">PERSONAL FINANCE</p><h1 id="page-title">Overview</h1></div>
+          <div class="top-actions"><span id="user-email" class="user-chip"></span><button id="refresh" class="button subtle">↻ <span data-i18n="refresh">Refresh</span></button></div>
+        </header>
+        <div id="loading" class="loading" role="status" hidden><span class="spinner" aria-hidden="true"></span><span data-i18n="loading">Loading your data…</span></div>
+        <div id="page-content" tabindex="-1"></div>
+      </div>
+    </section>
+  </main>
+  <div id="mobile-scrim" class="scrim" hidden></div>
+</body>
+</html>
