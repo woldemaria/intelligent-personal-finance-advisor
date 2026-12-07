@@ -7,7 +7,9 @@
   <meta name="description" content="IPFA personal finance dashboard">
   <title>IPFA — Personal Finance</title>
   <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/onboarding.css">
   <script src="/static/app.js" defer></script>
+  <script src="/static/onboarding.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -71,6 +73,23 @@
       </div>
     </section>
   </main>
+  <dialog id="finance-onboarding" class="onboarding-dialog" aria-labelledby="onboarding-title" aria-describedby="onboarding-description">
+    <div class="onboarding-mark" aria-hidden="true">✦</div>
+    <p class="eyebrow" id="onboarding-kicker">YOUR FINANCE SPACE</p>
+    <h2 id="onboarding-title">Set up your finance profile</h2>
+    <p id="onboarding-description" class="muted">Add your monthly income and preferred settings to unlock your personal finance dashboard. You can update these later.</p>
+    <form id="onboarding-form">
+      <label for="onboarding-income" id="onboarding-income-label">Monthly income</label>
+      <input id="onboarding-income" name="monthly_income" type="number" min="0.01" max="9999999999999999" step="0.01" inputmode="decimal" required>
+      <label for="onboarding-currency" id="onboarding-currency-label">Currency</label>
+      <select id="onboarding-currency" name="currency"><option value="ETB">ETB — Ethiopian Birr</option><option value="USD">USD — US Dollar</option></select>
+      <label for="onboarding-risk" id="onboarding-risk-label">Risk preference</label>
+      <select id="onboarding-risk" name="risk_tolerance"><option value="conservative">Conservative</option><option value="moderate" selected>Moderate</option><option value="growth">Growth-oriented</option></select>
+      <p id="onboarding-error" class="onboarding-error" role="alert" hidden></p>
+      <button id="onboarding-submit" class="button primary full" type="submit">Save and continue</button>
+    </form>
+    <p class="onboarding-footnote">This profile is used for budgeting insights. It does not connect to a bank or initiate payments.</p>
+  </dialog>
   <div id="mobile-scrim" class="scrim" hidden></div>
 </body>
 </html>
