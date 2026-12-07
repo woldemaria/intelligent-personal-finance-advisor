@@ -7,6 +7,7 @@ from app.core.config import settings
 from app.models.database import Base, engine
 from app.api.routes import router
 from app.api.dashboard_routes import router as dashboard_router
+from app.api.account_routes import router as account_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -20,6 +21,7 @@ STATIC_DIR = Path(__file__).parent / "static"
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.include_router(router, prefix="/api/v1")
 app.include_router(dashboard_router, prefix="/api/v1")
+app.include_router(account_router, prefix="/api/v1")
 
 
 @app.get("/", include_in_schema=False)
